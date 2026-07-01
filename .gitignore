@@ -1,0 +1,109 @@
+# lockdown-ladle .gitignore
+# started this file at like 11pm, keep adding stuff as i find it
+# TODO: ask Renata if the staging creds should also be in here or if she moved them already
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+
+# ---- node (why do we even have node stuff, Marcus added something in Feb) ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+
+# ---- local audit cache ----
+# these get HUGE, do not commit
+.audit_cache/
+audit_cache_local/
+.haccp_local_cache/
+local_audit_runs/
+tmp_audit/
+# Dmitri committed his entire local cache in March, never again — see #441
+*.audit_tmp
+
+# ---- DOC facility credentials ----
+# seriously if these end up in the repo i will lose my mind
+facility_creds/
+.facility_tokens/
+doc_auth/
+*.facility_key
+*.doc_token
+creds_local.json
+facility_secrets*.json
+# don't even think about it
+*.pem
+*.p12
+.secrets/
+secrets.local.*
+config.local.*
+local.env
+.env
+.env.*
+!.env.example
+
+# ---- the sqlite situation ----
+# idk why these keep appearing. something in the audit runner creates them
+# JIRA-8827 — still open, nobody has looked at it
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+# specifically these ones that showed up last week
+haccp_local.db
+temp_records.db
+session_cache.db
+ladle_dev.sqlite
+
+# ---- logs ----
+logs/
+*.log
+*.log.*
+
+# ---- IDE / os garbage ----
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---- coverage / test artifacts ----
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+coverage.xml
+*.cover
+nosetests.xml
+
+# ---- misc ----
+# il y a toujours des trucs random qui trainent
+*.bak
+*.orig
+*.tmp
+scratch/
+notes_personal/
+# blocked since March 14 — CR-2291
+# old_compliance_export/
